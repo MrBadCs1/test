@@ -1,6 +1,6 @@
 (function() {
     var myDomain = "https://meeplayer.com/hlsr2/";
-    var extension = ".m3u8";
+    var extension = "master.m3u8";
     var sources = document.querySelectorAll('source.s1');
 
     sources.forEach(function(sourceTag) {
