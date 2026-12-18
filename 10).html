@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <script src="https://kaneung.github.io/System-test/2-hls1.6.6hls.min.js"></script>
+
+   <!--
+  <script src="https://kaneung.github.io/System-test/4-plyr.3.7.3.2plyr.polyfilled.min.js"></script>
+  -->
+ <script src="https://kaneung.github.io/System-test/5-[เปิดพิเศษมี2เสียง]plyr3.7.8.4-plyr.polyfilled.js"></script>
+  <script src="https://kaneung.github.io/System-test/6-plyr-plugin-thumbnail.js"></script>
+  <script src="https://kaneung.github.io/System-test/7-session-tracker1.1.2session-tracker.js"></script>
+  <script src="https://kaneung.github.io/System-test/8-jquery.jquery-3.7.1.min.js" type="text/javascript"></script>
+  <script src="https://kaneung.github.io/System-test/9-chartist.min.js" type="text/javascript"></script>
+  <script src="https://kaneung.github.io/System-test/10-plyr-vr.js" type="text/javascript"></script>
+  <script src="https://kaneung.github.io/System-test/11-pb.js_v=1.js"></script>
+  <script src="https://kaneung.github.io/System-test/12-playerjs.pjs-implementation.js" type="text/javascript"></script>
+  <script src="https://kaneung.github.io/System-test/13-playerjs.0.1.1player-0.1.1.min.js" type="text/javascript"></script>
+  <script src="/stream-bundle.js" type="text/javascript"></script>
+  <script src="https://kaneung.github.io/System-test/15-bunny-cast1.0.9bunny-cast.min.js" type="text/javascript"></script>
+  <script src="https://kaneung.github.io/System-test/16-จำเวลาplyr-position.js" type="text/javascript"></script>
+  <link href="https://kaneung.github.io/System-test/24-ไม่เจอในส่วนที่หาstream-bundle.js" rel="stylesheet"/>
+
+  <!-- css ??Player Bunny a1.script.sheet@?? -->
+  <link href="https://kaneung.github.io/System-test/X17-rubik.css" rel="stylesheet"/>
+  <link href="https://kaneung.github.io/System-test/18-plyr3.7.3.2plyr.css" rel="stylesheet"/> 
+  <link href="https://kaneung.github.io/System-test/X19-[ปิด]plyr3.7.8.4-bn.plyr.css" rel="stylesheet"/>   
+  <link href="https://kaneung.github.io/System-test/20-plyr-vr.css" rel="stylesheet"/> 
+  <link href="https://kaneung.github.io/System-test/21-pb.css_v=1.css" rel="stylesheet"/>
+  <link href="https://kaneung.github.io/System-test/X22-fonts.bunny.net.css_family=Rubik.css" rel="stylesheet" />
+  <link href="https://kaneung.github.io/System-test/X23-fonts.bunny.net.cssfamily=oswald.css" rel="stylesheet" />  
+
+  
+
+
+<!--- js ??Player-Bunny ที่สร้างใน dropbox.com a1.script.sheet@?? 
+<!-- <script src="https://kaneung.github.io/System-test/Player/เครื่องเล่น-js-m3u8-v2.js" async></script> -->
+ <script src="https://kaneung.github.io/System-test/Player/เครื่องเล่น-js-m3u8-v2.js" defer></script> 
+<!---  css ??Player-Bunny ที่สร้างใน dropbox.com a1.script.sheet@?? -->
+  <link href="https://kaneung.github.io/System-test/Player/css-เครื่องเล่นเจสัน-1-v2.css" rel="stylesheet"/>
+<!---  css ??button ที่สร้างใน dropbox.com a1.script.sheet@?? -->
+  <link href="https://kaneung.github.io/System-test/Player/ปุ่มเครืองเล่น+เลือกตอน+เส้นบนล่าง-1.css" rel="stylesheet"/>
+ <style>
+/* 1. โหมดปกติ: กล่อง 21:9 และบีบเนื้อหาวิดีโอที่ถูกยืดแนวตั้งให้กลับเป็น 21:9 */
+.plyr-crop.plyr-squeeze .plyr {
+  aspect-ratio: 1920 / 816;
+  width: 100%;
+  overflow: hidden;
+}
+
+.plyr-crop.plyr-squeeze .plyr video {
+  width: 100%;
+  height: 100%;
+  object-fit: fill; /* บังคับให้เนื้อหาวิดีโอบีบ/ยืดตามขนาดกล่อง 21:9 */
+  object-position: center;
+}
+
+/* 2. โหมดเต็มจอ (Fullscreen): คืนค่าพื้นที่กล่องให้เต็มจอ */
+.plyr-crop.plyr-squeeze .plyr--fullscreen-fallback,
+.plyr-crop.plyr-squeeze .plyr:fullscreen,
+.plyr-crop.plyr-squeeze .plyr:-webkit-full-screen {
+  aspect-ratio: auto !important;
+  max-height: none !important;
+  height: 100% !important;
+}
+
+/* 3. เต็มจอแบบแนวตั้ง (Portrait): แสดงครบทั้งเฟรม */
+@media (orientation: portrait) {
+  .plyr-crop.plyr-squeeze .plyr--fullscreen-fallback video,
+  .plyr-crop.plyr-squeeze .plyr:fullscreen video,
+  .plyr-crop.plyr-squeeze .plyr:-webkit-full-screen video {
+    object-fit: contain !important;
+  }
+}
+
+/* 4. เต็มจอแบบแนวนอน (Landscape): คงสัดส่วนบีบ 21:9 ให้เต็มจอ */
+@media (orientation: landscape) {
+  .plyr-crop.plyr-squeeze .plyr--fullscreen-fallback video,
+  .plyr-crop.plyr-squeeze .plyr:fullscreen video,
+  .plyr-crop.plyr-squeeze .plyr:-webkit-full-screen video {
+    object-fit: fill !important;
+    object-position: center;
+  }
+}
+
+</style>
+
+</head>   
+<body id="body">
+      <div class="plyr-crop plyr-squeeze">
+    <video id="main-video" preload="auto" crossorigin autoplay playsinline data-poster="https://mey2015.github.io/image/uploads/000.webp">
+      <source src="https://cdn.meeplayer.com/files/c81cad303268754768a179d1984607fadc2/playerlist.m3u8"> 
+       </video> 
+  
+</div>
+
+</body>
+</html>
